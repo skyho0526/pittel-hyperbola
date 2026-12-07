@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Arxiv.«2406.10319».pittel_hyperbola_threshold"],
+  "theorem_names": ["PittelHyperbola.pittel_hyperbola_threshold"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

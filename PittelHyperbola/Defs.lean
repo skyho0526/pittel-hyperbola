@@ -139,7 +139,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 noncomputable def marketLaw (n : ℕ) (p : unitInterval) : Measure (Profile n × Admissibility n) :=
   (uniformProfile n).toMeasure.prod (Admissibility.law n p)
@@ -154,4 +154,4 @@ def hyperbolaEvent (n : ℕ) (p : unitInterval) (ε : ℝ) : Set (Profile n × A
       ∀ t ∈ Set.Icc (2 / 3 : ℝ) (3 / 2), ∃ M, IsPartialStable ω.1 ω.2 M ∧
         max |q M - t| |r M - t⁻¹| ≤ ε}
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

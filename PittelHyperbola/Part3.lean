@@ -8,7 +8,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 lemma aux_geom_window (r : ℝ) (hr0 : 0 ≤ r) (hr : r ≤ 1/2) (n : ℕ) (S : Finset ℕ)
     (hS : ∀ m ∈ S, m < n) : ∑ m ∈ S, r^(n-m) ≤ 2*r := by
@@ -4736,4 +4736,4 @@ lemma aux_rotation_offdiag_score_tail {ns : ℕ → ℕ} (hns : Tendsto ns atTop
   refine ((measure_mono hsub).trans (measure_union_le _ _)).trans ?_
   exact add_le_add (hlong x y hX hY hpos) (hsmall hni (p i) hp x y hpos hY)
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

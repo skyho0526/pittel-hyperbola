@@ -8,7 +8,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 noncomputable def aux_uniformPMF (α : Type*) [Fintype α] [Nonempty α] : PMF α :=
   PMF.ofFintype (fun _ ↦ (Fintype.card α : ENNReal)⁻¹) (by
@@ -4722,4 +4722,4 @@ lemma aux_bfs_observe_congr {n : ℕ} (s : aux_BfsFrontier n) (v : aux_BfsVertex
     simp [aux_bfsChildren, he]
   · simp [aux_bfsChildren, hi]
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

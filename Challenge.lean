@@ -122,7 +122,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 /-- The law of a random market: independent uniform preference orders together with
 independent admissibility of each pair with probability `p`. -/
@@ -158,4 +158,4 @@ theorem pittel_hyperbola_threshold :
             marketLaw n p.1 (hyperbolaEvent n p.1 ε)) atTop (𝓝 0) := by
   sorry
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

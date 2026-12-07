@@ -8,7 +8,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 theorem pittel_hyperbola_threshold :
     ∃ pStar : ℕ → Set.Ioo (0 : ℝ) 1,
@@ -23,4 +23,4 @@ theorem pittel_hyperbola_threshold :
             marketLaw n p.1 (hyperbolaEvent n p.1 ε)) atTop (𝓝 0) := by
   exact aux_threshold_final_witness
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

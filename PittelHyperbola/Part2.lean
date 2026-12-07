@@ -8,7 +8,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 lemma aux_bfs_explore_history {n k K fuel : ℕ} {s t : aux_BfsFrontier n} {x : (Fin n × Fin n) → Bool}
     (h : aux_bfsExplore k K x fuel s = some t) : s.history <+: t.history := by
@@ -4716,4 +4716,4 @@ lemma aux_incomplete_subset {n : ℕ} (hn : 0 < n) (p : unitInterval) (θ : ℝ)
   · refine Or.inl (Or.inr (Set.mem_iUnion.mpr ⟨M.pairs.card, Set.mem_iUnion.mpr ⟨⟨M, rfl⟩, ?_⟩⟩))
     exact ⟨hM, Or.inl (not_le.mp hz)⟩
 
-end Arxiv.«2406.10319»
+end PittelHyperbola

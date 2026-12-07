@@ -110,10 +110,10 @@ review:
     locally without the sandbox.
 
 alignment:
-  namespace: "Arxiv.«2406.10319»"
+  namespace: "PittelHyperbola"
   statements:
     - source: "Pittel, arXiv:2406.10319, concluding notes (2)"
-      lean: "Arxiv.«2406.10319».pittel_hyperbola_threshold"
+      lean: "PittelHyperbola.pittel_hyperbola_threshold"
       module: "Solution"
       status: "adapted"
       note: "Formal Conjectures concretization of the conjecture; see fidelity.divergences."

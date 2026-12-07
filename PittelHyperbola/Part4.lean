@@ -8,7 +8,7 @@ open Filter MeasureTheory StableMarriage
 
 open scoped Topology
 
-namespace Arxiv.«2406.10319»
+namespace PittelHyperbola
 
 noncomputable def aux_cycleReferenceIndices (n : ℕ) :
     (Σ i : Fin n, {j : Fin n // j ≠ i}) ≃ aux_scoreOffDiagonal n 0 :=
@@ -4248,4 +4248,4 @@ lemma aux_threshold_final_witness :
             marketLaw n p.1 (hyperbolaEvent n p.1 ε)) atTop (𝓝 0) :=
   aux_main_of aux_upper_sequence aux_sparse_rank_diameter
 
-end Arxiv.«2406.10319»
+end PittelHyperbola
