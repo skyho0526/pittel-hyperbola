@@ -6,15 +6,21 @@ project:
   name: "A hyperbola threshold for rank pairs of stable matchings with random constraints"
   description: >-
     n men and n women have independent uniformly random preference orders and each
-    pair is admissible independently with probability p. For stable partial
-    matchings M let q(M) and r(M) be the total wife and husband ranks divided by
-    sqrt(p n^3). There is a threshold pStar(n) > (9/4)(log n)^2 / n above which,
-    with high probability, every stable matching has q r close to 1 and the arc
-    (t, 1/t), 2/3 <= t <= 3/2, is covered by stable matchings, and below which this
-    fails with high probability. This is a Lean proof of the formulation, in Formal
-    Conjectures, of a threshold conjectured by Pittel. A written proof of the same
-    statement was announced earlier by Yi Yu; the proof here was obtained
-    separately.
+    pair is admissible independently with probability p. For a stable partial
+    matching M let q(M) and r(M) be its total wife and husband ranks divided by
+    sqrt(p n^3). There exists a threshold sequence pStar(n) in (0,1), eventually
+    greater than (9/4)(log n)^2 / n, with the following guarantees for every fixed
+    relative margin delta in (0,1), where d(n) = min(pStar(n), 1 - pStar(n)).
+    Above, uniformly over p >= pStar(n) + delta d(n): for every fixed epsilon > 0,
+    with high probability every stable partial matching has |q r - 1| <= epsilon,
+    and every point (t, 1/t) of the arc 2/3 <= t <= 3/2 lies within epsilon, in
+    both coordinates, of (q(M), r(M)) for some stable partial matching M. Below,
+    uniformly over p <= pStar(n) - delta d(n): there is some epsilon > 0, which may
+    depend on delta, at which with high probability this event fails. Nothing is
+    claimed inside the margin around the threshold. This is a Lean proof of the
+    Formal Conjectures formulation of a threshold conjectured by Pittel. A written
+    proof of the same formulation was announced earlier by Yi Yu; the proof here was
+    obtained separately.
   authors:
     - "Ho Kim"
   license: "Apache-2.0"
@@ -34,12 +40,15 @@ sources:
     relationship: independently-proves
     note: >-
       First posted 2026-12-01 (record 24733681), before the proof here was generated.
-      It states the same threshold (9/4)(log n)^2/n for the same formulation and says it
-      is not formalized in Lean. The logs of the agents that produced the proof here show
-      no web access, and the preprint was found by a literature check after the Lean proof
-      was complete. The arc-coverage argument differs (here: a rotation chain between the
-      two proposal-optimal matchings with small rank jumps; there: a one-sided score
-      cutoff). The overall skeleton of the other parts is similar.
+      It treats the same formulation and says it is not formalized in Lean. It takes
+      the threshold sequence (9/4)(log n)^2/n (1 + 1/log n) for large n. The Lean
+      statement proved here only asserts that some threshold sequence exists that is
+      eventually above (9/4)(log n)^2/n; the proof happens to use the same witness
+      sequence. The logs of the agents that produced the proof here show no web
+      access, and the preprint was found by a literature check after the Lean proof
+      was complete. The arc-coverage argument differs (here: a rotation chain between
+      the two proposal-optimal matchings with small rank jumps; there: a one-sided
+      score cutoff). The overall skeleton of the other parts is similar.
   - title: "On constrained matchings, stable under random preferences"
     authors:
       - "Boris Pittel"
@@ -52,7 +61,12 @@ sources:
       - "The Formal Conjectures Authors"
     id: "https://github.com/google-deepmind/formal-conjectures (commit 9eff2f0)"
     type: "formalization"
-    relationship: background
+    relationship: adapts
+    note: >-
+      The compared statement (marketLaw, hyperbolaEvent and the theorem) and the
+      stable-marriage definitions are copied from Formal Conjectures. The namespace
+      is renamed to PittelHyperbola, and the body of uniformProfile is written with
+      PMF.ofFintype because PMF.uniformOfFintype was removed from Mathlib.
     license: "Apache-2.0"
 
 related_formalizations:
@@ -67,8 +81,9 @@ status:
   scope: >-
     The statement of the Formal Conjectures formulation is proved in full. It is a
     concretization of Pittel's one-sentence conjecture: coverage is required only
-    for the arc t in [2/3, 3/2], not for the whole hyperbola, and below the
-    threshold only failure at some tolerance is claimed.
+    for the arc t in [2/3, 3/2], not for the whole hyperbola; both guarantees are
+    only at a fixed relative margin from the threshold, and below it only failure
+    at some tolerance is claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -100,14 +115,17 @@ fidelity:
     removed PMF.uniformOfFintype; it denotes the same uniform distribution.
 
 review:
-  status: "unchecked"
+  status: >-
+    agent-reviewed (natural-language proof only); no human mathematical review
   reviewers:
-    - "none"
+    - "LLM referee agent 1 (gpt-6.2-sol), natural-language proof only"
+    - "LLM referee agent 2 (gpt-6.2-sol), natural-language proof only"
   notes: >-
-    The natural-language proof was accepted by two independent LLM referees. No
-    human mathematician has reviewed the proof. The Lean proof passed
-    `lake comparator --paranoid` (Lean 4.36.0, three standard axioms), run
-    locally without the sandbox.
+    Two independent LLM referee agents reviewed the natural-language proof: both
+    asked for revisions to the first version and both accepted the revised one. No
+    human mathematician has reviewed the proof. The referees did not review the Lean
+    code; the Lean proof was checked by `lake comparator --paranoid` (Lean 4.36.0,
+    three standard axioms), run locally without the sandbox.
 
 alignment:
   namespace: "PittelHyperbola"
